@@ -1,0 +1,13 @@
+{
+    "name": "motogear/motogear",
+    "description": "Premium WooCommerce Theme for Motorcycle Accessories.",
+    "type": "wordpress-theme",
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "MotoGear\\": "src/"
+        }
+    }
+}

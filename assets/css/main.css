@@ -1,0 +1,129 @@
+/* 
+ * Variables & Design Tokens (Bangla Font applied globally)
+ */
+:root {
+  /* Colors */
+  --clr-primary: #FF6B00;
+  --clr-primary-dark: #D95A00;
+  --clr-dark: #0F1117;
+  --clr-dark-soft: #1C2030;
+  --clr-surface: #F8F8F9;
+  --clr-surface-alt: #FFFFFF;
+  --clr-text-primary: #111318;
+  --clr-text-muted: #6B7280;
+  --clr-border: #E5E7EB;
+  --clr-success: #16A34A;
+  --clr-warning: #CA8A04;
+  --clr-whatsapp: #25D366;
+  --clr-save: #EAB308;
+
+  /* Typography - Bangla Default */
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-heading: 'DM Sans', 'Hind Siliguri', sans-serif;
+  --font-body: 'Hind Siliguri', sans-serif;
+
+  /* Spacing */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px;
+  --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
+  --sp-8: 32px; --sp-10: 40px; --sp-16: 64px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Animations */
+  --dur-fast: 180ms;
+  --dur-mid: 320ms;
+  --dur-slow: 560ms;
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="dark"] {
+  --clr-surface: #0F1117;
+  --clr-surface-alt: #1C2030;
+  --clr-text-primary: #F1F2F4;
+  --clr-text-muted: #9CA3AF;
+  --clr-border: #2E3347;
+}
+
+/* Global Reset & Base */
+body {
+  font-family: var(--font-body);
+  background-color: var(--clr-surface);
+  color: var(--clr-text-primary);
+  line-height: 1.6;
+  transition: background-color var(--dur-mid), color var(--dur-mid);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.bangla-text {
+  font-family: 'Hind Siliguri', sans-serif;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--clr-primary);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  display: inline-block;
+  text-align: center;
+  transition: background-color var(--dur-fast), transform var(--dur-fast);
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--clr-primary-dark);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Header & Utilities */
+.site-header {
+  background-color: var(--clr-surface-alt);
+  border-bottom: 1px solid var(--clr-border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+/* Mobile Drawer Overlay Config */
+#mobile-drawer, #cart-drawer {
+    /* Tailwind classes handle movement, just adding custom drop shadow/variables if needed */
+}
+
+/* Loading Spinner */
+.spinner-border {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  vertical-align: text-bottom;
+  border: .2em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spinner-border .75s linear infinite;
+}
+
+@keyframes spinner-border {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
